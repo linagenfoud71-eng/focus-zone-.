@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10152f">
+<title>FOCUS ZONE</title>
+<style>
+:root{--bg:#0a1024;--card:#151d3d;--card2:#101832;--line:#303d75;--text:#f7f7ff;--muted:#aab5dc;--purple:#9565ff;--blue:#527cff;--good:#6ee7c0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 5%,#29205f 0,transparent 30%),linear-gradient(145deg,#080d1e,#111a39 65%,#211347);font-family:system-ui,sans-serif;color:var(--text);padding:22px}
+.app{max-width:1050px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{font-size:1.2rem;font-weight:950;letter-spacing:1px}.brand span{color:#b59aff}.tag{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:var(--muted);font-size:.85rem}
+h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 5px}.subtitle{color:var(--muted);margin:0 0 22px}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:linear-gradient(155deg,#1b2550ee,#111a36f5);border:1px solid var(--line);border-radius:23px;padding:20px;box-shadow:0 18px 55px #03071866}
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}button{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:#303c72;color:var(--text);cursor:pointer}button:hover{filter:brightness(1.15)}button.active,.primary{background:linear-gradient(110deg,var(--blue),var(--purple));font-weight:750}
+.ring-wrap{display:flex;justify-content:center;margin:8px 0 18px}.ring{width:min(265px,68vw);aspect-ratio:1;border-radius:50%;padding:10px;background:conic-gradient(var(--purple) var(--progress,0%),#303b70 0);box-shadow:0 0 45px #8057ff33}
+.ring-inner{height:100%;border-radius:50%;background:#111936;border:1px solid #4b5591;display:flex;align-items:center;justify-content:center;flex-direction:column}.time{font-size:clamp(3rem,10vw,4.5rem);font-weight:850;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}.controls button{min-width:110px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:18px}.stat{padding:12px;border:1px solid var(--line);border-radius:15px;background:#101832}.stat strong{display:block;font-size:1.45rem}.stat small{color:var(--muted)}
+h2{font-size:1.08rem;margin:0 0 13px}.taskform{display:flex;gap:7px}input[type=text],input[type=number]{min-width:0;width:100%;background:#0d1530;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;outline:none}input:focus{border-color:var(--purple)}
+ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:7px}li{display:flex;align-items:center;gap:8px;background:#101832;border:1px solid var(--line);padding:9px;border-radius:12px}li span{flex:1;overflow-wrap:anywhere}li.done span{text-decoration:line-through;color:var(--muted)}li button{padding:5px 9px}
+.section{margin-top:16px}.goalrow{display:flex;align-items:center;gap:10px}.goalrow input{max-width:78px}.progress{height:10px;border-radius:20px;background:#303b70;overflow:hidden;margin-top:10px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .25s}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.badge{border:1px solid var(--line);border-radius:13px;padding:10px;background:#101832;color:var(--muted);font-size:.88rem}.badge.unlocked{color:var(--text);border-color:#8060e8;background:#282052}.badge b{display:block;font-size:1rem;margin-bottom:3px}
+.week{display:flex;align-items:end;gap:7px;height:120px;padding:8px 2px 0}.day{flex:1;text-align:center;color:var(--muted);font-size:.72rem}.barbox{height:86px;display:flex;align-items:end;background:#101832;border-radius:9px;overflow:hidden}.bar{width:100%;min-height:3px;background:linear-gradient(0deg,var(--blue),var(--purple));border-radius:8px 8px 0 0}.day label{display:block;margin-top:5px}
+.options{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:12px;color:var(--muted);font-size:.88rem}.options input{accent-color:var(--purple)}
+ .ad-slot{margin:18px auto 10px;max-width:760px;min-height:86px;padding:14px 18px;border:1px dashed #6875b8;border-radius:16px;background:linear-gradient(110deg,#111a36,#1b2148);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted)}.ad-slot strong{display:block;color:#d9d0ff;font-size:.95rem}.ad-slot small{display:block;margin-top:4px;font-size:.78rem}.ad-label{font-size:.68rem;border:1px solid #59669f;border-radius:6px;padding:3px 7px;white-space:nowrap;align-self:flex-start}
+footer{text-align:center;color:#8f9bc4;font-size:.8rem;margin:18px}
+@media(max-width:720px){body{padding:14px}.layout{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body><main class="app">
+<header><div class="brand">FOCUS <span>ZONE</span></div><div class="tag">نسخة مطوّرة · v2.0</div></header>
+<h1>كل دقيقة تركيز تقرّبك من هدفك 💜</h1><p class="subtitle">خطّطي، ركّزي، تابعي تقدّمك، واحتفلي بإنجازاتك.</p>
+<div class="layout">
+<section class="card">
+ <div class="tabs"><button class="active" data-mode="focus">تركيز</button><button data-mode="short">استراحة قصيرة</button><button data-mode="long">استراحة طويلة</button></div>
+ <div class="ring-wrap"><div class="ring" id="ring"><div class="ring-inner"><div class="time" id="time">25:00</div><div class="muted" id="modeLabel">وقت التركيز</div></div></div></div>
+ <div class="controls"><button class="primary" id="start">ابدئي</button><button id="reset">إعادة ضبط</button></div>
+ <div class="stats">
+  <div class="stat"><strong id="sessions">0</strong><small>جلسات اليوم</small></div>
+  <div class="stat"><strong><span id="minutes">0</span> د</strong><small>تركيز اليوم</small></div>
+ </div>
+ <div class="section">
+  <h2>🎯 هدفي اليوم</h2>
+  <div class="goalrow"><span class="muted">عدد الجلسات</span><input id="goal" type="number" min="1" max="20" value="4"><strong id="goalText">0 / 4</strong></div>
+  <div class="progress"><div id="goalBar"></div></div>
+ </div>
+ <div class="options"><label for="sound">🔔 تنبيه عند انتهاء المؤقت</label><input id="sound" type="checkbox" checked></div>
+</section>
+<aside class="card">
+ <h2>📝 مهام اليوم</h2><form class="taskform" id="taskForm"><input id="taskInput" type="text" maxlength="90" placeholder="اكتبي مهمة جديدة"><button class="primary">إضافة</button></form><ul id="tasks"></ul>
+ <div class="section"><h2>🏆 إنجازاتي</h2><div class="badges" id="badges"></div></div>
+ <div class="section"><h2>📊 نشاط آخر 7 أيام</h2><div class="week" id="week"></div><p class="muted" style="font-size:.8rem">يعرض دقائق التركيز المسجّلة على هذا الجهاز.</p></div>
+</aside></div>
+<section class="ad-slot" aria-label="مساحة إعلانية تجريبية"><div><strong>مساحة إعلانية</strong><small>ستظهر الإعلانات هنا خارج وقت جلسات التركيز.</small></div><span class="ad-label">إعلان تجريبي</span></section>
+<footer>FOCUS ZONE · بياناتك محفوظة محلياً على هذا الجهاز</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),durations={focus:1500,short:300,long:900},labels={focus:"وقت التركيز",short:"استراحة قصيرة",long:"استراحة طويلة"};
+const today=()=>new Date().toISOString().slice(0,10);
+let mode="focus",remaining=1500,total=1500,timer=null;
+let data=JSON.parse(localStorage.getItem("fz_v2_data")||"{}");
+let tasks=JSON.parse(localStorage.getItem("fz_v2_tasks")||"[]");
+function dayData(d=today()){return data[d]||(data[d]={sessions:0,minutes:0});}
+function save(){localStorage.setItem("fz_v2_data",JSON.stringify(data));}
+function render(){
+ $("time").textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");
+ $("modeLabel").textContent=labels[mode];$("start").textContent=timer?"إيقاف مؤقت":"ابدئي";
+ $("ring").style.setProperty("--progress",((total-remaining)/total*100)+"%");
+ document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+ const d=dayData();$("sessions").textContent=d.sessions;$("minutes").textContent=d.minutes;
+ const goal=Math.max(1,Math.min(20,Number($("goal").value)||4));$("goalText").textContent=d.sessions+" / "+goal;$("goalBar").style.width=Math.min(100,d.sessions/goal*100)+"%";
+ renderBadges();renderWeek();
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}}
+function choose(m){stop();mode=m;remaining=total=durations[m];render();}
+function notify(){if(!$("sound").checked)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=760;g.gain.value=.07;o.start();o.stop(c.currentTime+.4);}catch(e){}}
+function finish(){
+ stop();if(mode==="focus"){const d=dayData();d.sessions++;d.minutes+=25;save();choose(d.sessions%4===0?"long":"short");}else choose("focus");notify();render();
+}
+$("start").onclick=()=>{if(timer){stop();render();return;}timer=setInterval(()=>{remaining--;if(remaining<=0){remaining=0;render();finish();}else render();},1000);render();};
+$("reset").onclick=()=>{stop();remaining=total=durations[mode];render();};
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>choose(b.dataset.mode));
+$("goal").onchange=render;
+function renderTasks(){$("tasks").innerHTML="";tasks.forEach((t,i)=>{const li=document.createElement("li");if(t.done)li.classList.add("done");const cb=document.createElement("input");cb.type="checkbox";cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;saveTasks();};const s=document.createElement("span");s.textContent=t.text;const del=document.createElement("button");del.textContent="حذف";del.onclick=()=>{tasks.splice(i,1);saveTasks();};li.append(cb,s,del);$("tasks").append(li);});}
+function saveTasks(){localStorage.setItem("fz_v2_tasks",JSON.stringify(tasks));renderTasks();}
+$("taskForm").onsubmit=e=>{e.preventDefault();const v=$("taskInput").value.trim();if(v){tasks.push({text:v,done:false});$("taskInput").value="";saveTasks();}};
+function renderBadges(){const n=dayData().sessions,all=Object.values(data).reduce((a,x)=>a+x.sessions,0);const list=[["🌱","البداية الأولى","أكملي أول جلسة",all>=1],["🔥","ثلاث جلسات","أكملي 3 جلسات اليوم",n>=3],["🏅","يوم مثمر","أكملي 4 جلسات اليوم",n>=4],["🚀","عشر جلسات","أكملي 10 جلسات إجمالاً",all>=10]];$("badges").innerHTML="";list.forEach(x=>{const d=document.createElement("div");d.className="badge"+(x[3]?" unlocked":"");d.innerHTML="<b>"+x[0]+" "+x[1]+"</b>"+x[2];$("badges").append(d);});}
+function renderWeek(){const names=["أحد","اثن","ثلا","أرب","خمي","جمع","سبت"],now=new Date(),arr=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=d.toISOString().slice(0,10);arr.push({key,name:names[d.getDay()],mins:(data[key]||{}).minutes||0});}const max=Math.max(30,...arr.map(x=>x.mins));$("week").innerHTML="";arr.forEach(x=>{const el=document.createElement("div");el.className="day";const box=document.createElement("div");box.className="barbox";const bar=document.createElement("div");bar.className="bar";bar.style.height=(x.mins/max*100)+"%";bar.title=x.mins+" دقيقة";box.append(bar);const label=document.createElement("label");label.textContent=x.name;el.append(box,label);$("week").append(el);});}
+renderTasks();render();
+</script></body></html>
